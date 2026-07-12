@@ -61,10 +61,6 @@ $flashes = get_flashes();
                 <i class="bi bi-box-arrow-in-right me-1"></i> Sign in
             </button>
         </form>
-
-        <div class="auth-demo">
-            Demo access — email <code>admin@ul.edu.lb</code> · password <code>admin123</code>
-        </div>
     </div>
 
     <div class="auth-foot">© <?= date('Y') ?> The Lebanese University · All rights reserved</div>
