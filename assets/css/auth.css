@@ -1,0 +1,70 @@
+/* =====================================================================
+   Login page — Lebanese University branding, glassmorphism on red.
+   ===================================================================== */
+
+.auth-body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #C8102E 0%, #9c0c23 55%, #6e0818 100%);
+}
+
+/* Decorative floating blobs */
+.auth-body::before,
+.auth-body::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .07);
+    animation: floaty 9s ease-in-out infinite;
+}
+.auth-body::before { width: 460px; height: 460px; top: -160px; right: -120px; }
+.auth-body::after  { width: 360px; height: 360px; bottom: -140px; left: -100px; animation-delay: -4s; }
+@keyframes floaty { 50% { transform: translateY(24px); } }
+
+.auth-card {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 420px;
+    background: rgba(255, 255, 255, .96);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, .5);
+    border-radius: 22px;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, .35);
+    padding: 2.25rem 2.1rem;
+    animation: fadeUp .5s ease both;
+}
+
+.auth-logo {
+    width: 66px; height: 66px; border-radius: 20px; margin: 0 auto .9rem;
+    background: linear-gradient(135deg, #C8102E, #7a0a1b);
+    display: grid; place-items: center; color: #fff; font-size: 2rem;
+    box-shadow: 0 14px 30px rgba(200, 16, 46, .45);
+}
+
+.auth-title { font-weight: 800; font-size: 1.4rem; margin-bottom: .1rem; color: #1f2430; }
+.auth-sub   { color: #8a93a2; font-size: .88rem; margin-bottom: 1.5rem; }
+
+.auth-field { position: relative; margin-bottom: 1.05rem; }
+.auth-field .bi {
+    position: absolute; left: .95rem; top: 50%; transform: translateY(-50%);
+    color: #b6bdc9; font-size: 1.05rem; pointer-events: none;
+}
+.auth-field .form-control { padding-left: 2.7rem; height: 50px; }
+.auth-field .toggle-pass {
+    position: absolute; right: .5rem; top: 50%; transform: translateY(-50%);
+    border: none; background: transparent; color: #b6bdc9; padding: .35rem .5rem; cursor: pointer;
+}
+.auth-field .toggle-pass:hover { color: #C8102E; }
+
+.auth-demo {
+    margin-top: 1.4rem; padding-top: 1.1rem; border-top: 1px dashed #e8ebf0;
+    font-size: .78rem; color: #8a93a2; text-align: center;
+}
+.auth-demo code { color: #C8102E; background: #fdeef0; padding: .1rem .4rem; border-radius: 6px; }
+
+.auth-foot { text-align: center; margin-top: 1.3rem; color: rgba(255,255,255,.85); font-size: .8rem; z-index: 2; position: relative; }

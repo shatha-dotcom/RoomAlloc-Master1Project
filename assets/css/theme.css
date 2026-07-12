@@ -1,0 +1,229 @@
+/* =====================================================================
+   Lebanese University Scheduler — Design System
+   One theme file, reused by login + all dashboards.
+   Palette: LU Red (#C8102E) on white / soft silver.
+   ===================================================================== */
+
+:root {
+    /* Brand */
+    --lu-red:        #C8102E;
+    --lu-red-dark:   #9c0c23;
+    --lu-red-darker: #7a0a1b;
+    --lu-crimson:    #B71C1C;
+    --lu-red-soft:   #fdeef0;   /* very light red wash */
+    --lu-red-100:    #f9dadf;
+
+    /* Neutrals */
+    --ink:        #1f2430;
+    --ink-soft:   #5b6472;
+    --muted:      #8a93a2;
+    --line:       #e8ebf0;
+    --bg:         #f4f6fb;      /* app background (soft silver) */
+    --surface:    #ffffff;
+
+    /* Accents */
+    --success: #1a9d63;
+    --warning: #e0a500;
+    --danger:  #d93544;
+    --info:    #2f76d6;
+
+    /* Effects */
+    --radius:    16px;
+    --radius-sm: 10px;
+    --shadow-sm: 0 1px 2px rgba(20,25,40,.06), 0 1px 3px rgba(20,25,40,.05);
+    --shadow:    0 6px 20px rgba(20,25,40,.08);
+    --shadow-lg: 0 18px 40px rgba(20,25,40,.14);
+    --grad-red:  linear-gradient(135deg, var(--lu-red) 0%, var(--lu-red-darker) 100%);
+
+    --sidebar-w: 264px;
+    --topbar-h:  64px;
+
+    --font: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: var(--font);
+    color: var(--ink);
+    background: var(--bg);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--lu-red); text-decoration: none; }
+a:hover { color: var(--lu-red-dark); }
+
+/* ---- Brand mark ---------------------------------------------------- */
+.lu-brand { display: inline-flex; align-items: center; gap: .6rem; font-weight: 700; }
+.lu-brand .lu-logo {
+    width: 40px; height: 40px; border-radius: 11px;
+    background: var(--grad-red); color: #fff;
+    display: grid; place-items: center; font-size: 1.15rem;
+    box-shadow: 0 6px 16px rgba(200,16,46,.35);
+}
+.lu-brand .lu-title { line-height: 1.05; }
+.lu-brand .lu-title small { display: block; font-weight: 500; color: var(--muted); font-size: .68rem; letter-spacing: .04em; text-transform: uppercase; }
+
+/* ---- Buttons ------------------------------------------------------- */
+.btn-lu {
+    background: var(--grad-red); color: #fff; border: none;
+    border-radius: var(--radius-sm); padding: .6rem 1.2rem; font-weight: 600;
+    transition: transform .12s ease, box-shadow .18s ease, filter .18s ease;
+    box-shadow: 0 6px 16px rgba(200,16,46,.28);
+}
+.btn-lu:hover { color: #fff; transform: translateY(-1px); filter: brightness(1.04); box-shadow: 0 10px 22px rgba(200,16,46,.34); }
+.btn-lu:active { transform: translateY(0); }
+.btn-lu:disabled { opacity: .65; transform: none; box-shadow: none; }
+
+.btn-lu-outline {
+    background: #fff; color: var(--lu-red); border: 1.5px solid var(--lu-red-100);
+    border-radius: var(--radius-sm); padding: .55rem 1.1rem; font-weight: 600;
+    transition: all .16s ease;
+}
+.btn-lu-outline:hover { background: var(--lu-red-soft); color: var(--lu-red-dark); border-color: var(--lu-red); }
+
+/* ---- Cards --------------------------------------------------------- */
+.card-lu {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); box-shadow: var(--shadow-sm);
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+.card-lu.hover-raise:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+
+/* Stat cards */
+.stat-card { padding: 1.15rem 1.25rem; display: flex; align-items: center; gap: 1rem; }
+.stat-card .stat-icon {
+    width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center;
+    font-size: 1.4rem; color: #fff; flex: none;
+}
+.stat-card .stat-value { font-size: 1.7rem; font-weight: 800; line-height: 1; color: var(--ink); }
+.stat-card .stat-label { color: var(--muted); font-size: .82rem; margin-top: .25rem; }
+.bg-grad-red   { background: var(--grad-red); }
+.bg-grad-blue  { background: linear-gradient(135deg,#3b82f6,#1e40af); }
+.bg-grad-green { background: linear-gradient(135deg,#22c55e,#15803d); }
+.bg-grad-amber { background: linear-gradient(135deg,#f59e0b,#b45309); }
+.bg-grad-slate { background: linear-gradient(135deg,#64748b,#334155); }
+
+/* ---- Badges -------------------------------------------------------- */
+.badge-soft { padding: .32em .7em; border-radius: 999px; font-weight: 600; font-size: .72rem; }
+.badge-pending  { background: #fff5e0; color: #b45309; }
+.badge-approved { background: #e6f6ee; color: #15803d; }
+.badge-rejected,
+.badge-cancelled{ background: #fdeaec; color: #b3261e; }
+
+/* ---- Forms --------------------------------------------------------- */
+.form-control, .form-select {
+    border-radius: var(--radius-sm); border: 1.5px solid var(--line);
+    padding: .6rem .85rem; transition: border-color .15s ease, box-shadow .15s ease;
+}
+.form-control:focus, .form-select:focus {
+    border-color: var(--lu-red); box-shadow: 0 0 0 .2rem rgba(200,16,46,.12);
+}
+.form-label { font-weight: 600; color: var(--ink-soft); font-size: .85rem; }
+
+/* ---- Tables -------------------------------------------------------- */
+.table-lu { --bs-table-hover-bg: var(--lu-red-soft); }
+.table-lu thead th {
+    position: sticky; top: 0; background: #fff; z-index: 1;
+    text-transform: uppercase; letter-spacing: .03em; font-size: .74rem;
+    color: var(--muted); border-bottom: 2px solid var(--line);
+}
+.table-lu tbody tr { transition: background .12s ease; }
+
+/* ---- Layout: sidebar + topbar (used from Phase 4) ------------------ */
+.app-shell { display: flex; min-height: 100vh; }
+.sidebar {
+    width: var(--sidebar-w); background: #fff; border-right: 1px solid var(--line);
+    position: fixed; inset: 0 auto 0 0; display: flex; flex-direction: column;
+    z-index: 1030; transition: transform .25s ease;
+}
+.sidebar .side-head { padding: 1.1rem 1.25rem; border-bottom: 1px solid var(--line); }
+.sidebar .side-nav { padding: .75rem; overflow-y: auto; flex: 1; }
+.sidebar .nav-link {
+    display: flex; align-items: center; gap: .75rem; padding: .65rem .8rem;
+    border-radius: var(--radius-sm); color: var(--ink-soft); font-weight: 600;
+    margin-bottom: .15rem; transition: all .14s ease;
+}
+.sidebar .nav-link i { font-size: 1.1rem; width: 22px; text-align: center; }
+.sidebar .nav-link:hover { background: var(--lu-red-soft); color: var(--lu-red-dark); }
+.sidebar .nav-link.active { background: var(--grad-red); color: #fff; box-shadow: 0 6px 14px rgba(200,16,46,.3); }
+.sidebar .side-foot { padding: .85rem 1rem; border-top: 1px solid var(--line); }
+
+.app-main { flex: 1; margin-left: var(--sidebar-w); min-width: 0; }
+.topbar {
+    height: var(--topbar-h); background: #fff; border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; z-index: 1020; display: flex; align-items: center;
+    gap: 1rem; padding: 0 1.25rem; box-shadow: var(--shadow-sm);
+}
+.content { padding: 1.5rem; }
+
+.page-hero {
+    background: var(--grad-red); color: #fff; border-radius: var(--radius);
+    padding: 1.5rem 1.75rem; box-shadow: var(--shadow); position: relative; overflow: hidden;
+}
+.page-hero::after {
+    content: ''; position: absolute; right: -40px; top: -40px; width: 180px; height: 180px;
+    background: rgba(255,255,255,.08); border-radius: 50%;
+    pointer-events: none;   /* decorative only: must never swallow clicks on hero controls */
+}
+/* Keep hero content above the decorative circle. */
+.page-hero > * { position: relative; z-index: 1; }
+.page-hero h1, .page-hero h2 { color: #fff; }
+
+/* Avatar */
+.avatar {
+    width: 38px; height: 38px; border-radius: 50%; background: var(--grad-red);
+    color: #fff; display: grid; place-items: center; font-weight: 700; font-size: .9rem; flex: none;
+}
+
+/* ---- Toasts -------------------------------------------------------- */
+#toast-stack { position: fixed; top: 18px; right: 18px; z-index: 1080; display: flex; flex-direction: column; gap: .5rem; }
+.lu-toast {
+    background: #fff; border-left: 4px solid var(--muted); border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-lg); padding: .8rem 1rem; min-width: 260px; max-width: 360px;
+    display: flex; align-items: flex-start; gap: .6rem; animation: toastIn .28s ease;
+}
+.lu-toast.t-success { border-left-color: var(--success); }
+.lu-toast.t-danger  { border-left-color: var(--danger); }
+.lu-toast.t-warning { border-left-color: var(--warning); }
+.lu-toast.t-info    { border-left-color: var(--info); }
+.lu-toast .t-icon { font-size: 1.15rem; }
+.lu-toast.t-success .t-icon { color: var(--success); }
+.lu-toast.t-danger  .t-icon { color: var(--danger); }
+.lu-toast.t-warning .t-icon { color: var(--warning); }
+.lu-toast.t-info    .t-icon { color: var(--info); }
+
+/* ---- Animations ---------------------------------------------------- */
+@keyframes toastIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: none; } }
+@keyframes fadeUp  { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.fade-up { animation: fadeUp .35s ease both; }
+
+.spinner-lu {
+    width: 1.1rem; height: 1.1rem; border: 2.5px solid rgba(255,255,255,.4);
+    border-top-color: #fff; border-radius: 50%; display: inline-block;
+    animation: spin .6s linear infinite; vertical-align: -2px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---- Print (schedule -> PDF via browser "Save as PDF") ------------- */
+@media print {
+    .sidebar, .topbar, .app-main > .content > .no-print, .no-print { display: none !important; }
+    .app-main { margin-left: 0 !important; }
+    .content { padding: 0 !important; }
+    .card-lu { box-shadow: none !important; border: 1px solid #ccc !important; }
+    .print-only { display: block !important; }
+    body { background: #fff !important; }
+    .print-grid th, .print-grid td { border: 1px solid #bbb !important; }
+}
+.print-only { display: none; }
+
+/* ---- Responsive ---------------------------------------------------- */
+@media (max-width: 991.98px) {
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.open { transform: none; box-shadow: var(--shadow-lg); }
+    .app-main { margin-left: 0; }
+    .sidebar-backdrop { position: fixed; inset: 0; background: rgba(15,20,30,.4); z-index: 1029; }
+}
