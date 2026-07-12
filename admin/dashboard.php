@@ -52,12 +52,6 @@ $byDay = array_map(fn($d) => (int) ($byDayMap[$d] ?? 0), $days);
 /* ---- Chart: rooms by type ------------------------------------------ */
 $byType = db_all("SELECT room_type, COUNT(*) c FROM rooms WHERE {$rmCs} GROUP BY room_type ORDER BY c DESC", $rmCp);
 
-/* ---- Chart: sessions per campus ------------------------------------ */
-$byCampus = db_all(
-    "SELECT r.campus, COUNT(*) c FROM sessions s JOIN rooms r ON r.id = s.room_id
-      WHERE {$rCs} GROUP BY r.campus ORDER BY c DESC", $rCp
-);
-
 /* ---- Chart: top 5 busiest professors ------------------------------- */
 $busiest = db_all(
     "SELECT u.full_name, COUNT(s.id) c
@@ -175,13 +169,7 @@ require BASE_PATH . '/includes/header.php';
             <canvas id="chartByType"></canvas>
         </div>
     </div>
-    <div class="col-lg-5">
-        <div class="card-lu p-3 h-100">
-            <h3 class="h6 fw-bold mb-3"><i class="bi bi-geo-alt text-danger"></i> Sessions by Campus</h3>
-            <canvas id="chartByCampus"></canvas>
-        </div>
-    </div>
-    <div class="col-lg-7">
+    <div class="col-lg-12">
         <div class="card-lu p-3 h-100">
             <h3 class="h6 fw-bold mb-3"><i class="bi bi-trophy text-danger"></i> Busiest Professors</h3>
             <canvas id="chartBusiest" height="130"></canvas>
@@ -235,8 +223,6 @@ $jsDays       = json_encode($days);
 $jsByDay      = json_encode($byDay);
 $jsTypeLabels = json_encode(array_column($byType, 'room_type'));
 $jsTypeData   = json_encode(array_map('intval', array_column($byType, 'c')));
-$jsCampusLbl  = json_encode(array_column($byCampus, 'campus'));
-$jsCampusData = json_encode(array_map('intval', array_column($byCampus, 'c')));
 $jsBusyLbl    = json_encode(array_column($busiest, 'full_name'));
 $jsBusyData   = json_encode(array_map('intval', array_column($busiest, 'c')));
 
@@ -263,16 +249,6 @@ new Chart(document.getElementById('chartByType'), {
             backgroundColor: ['#C8102E','#e0576b','#f0a3ae','#9c0c23','#f59e0b','#64748b','#3b82f6'] }]
     },
     options: { plugins:{legend:{position:'bottom', labels:{boxWidth:12, padding:10}}}, cutout:'62%' }
-});
-
-new Chart(document.getElementById('chartByCampus'), {
-    type: 'pie',
-    data: {
-        labels: {$jsCampusLbl},
-        datasets: [{ data: {$jsCampusData},
-            backgroundColor: ['#C8102E','#3b82f6','#22c55e','#f59e0b'] }]
-    },
-    options: { plugins:{legend:{position:'bottom', labels:{boxWidth:12, padding:10}}} }
 });
 
 new Chart(document.getElementById('chartBusiest'), {
